@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090b16">
+    <title>Resistor Studio | ECE Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">Ω</div>
+            <div>
+                <h2>Resistor Studio</h2>
+                <span>ECE TOOLKIT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+            <button class="nav-item" data-page="calculator"><span>⌁</span> Color Calculator</button>
+            <button class="nav-item" data-page="reverse"><span>⇄</span> Reverse Calculator</button>
+            <button class="nav-item" data-page="chart"><span>▤</span> Color Reference</button>
+            <button class="nav-item" data-page="about"><span>ⓘ</span> About Project</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status"><span class="status-dot"></span> System Operational</div>
+            <p>RESISTOR STUDIO v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">ELECTRONICS ENGINEERING TOOL</p>
+                <h1 id="pageTitle">Dashboard</h1>
+                <p id="pageSubtitle">Welcome to your resistor calculation workspace.</p>
+            </div>
+            <div class="topbar-chip"><span class="status-dot"></span> LIVE SYSTEM</div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow">WELCOME TO RESISTOR STUDIO</span>
+                    <h2>Understand Resistance.<br><span>Calculate with Precision.</span></h2>
+                    <p>A smart resistor color code calculator designed for electronics students and enthusiasts.</p>
+                    <button class="primary-btn" data-go="calculator">Launch Calculator ↗</button>
+                </div>
+                <div class="welcome-symbol">Ω</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR WORKSPACE</span>
+                    <h2>Explore Tools</h2>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <button class="feature-card" data-go="calculator">
+                    <div class="feature-icon purple">Ω</div>
+                    <h3>Color Code Calculator</h3>
+                    <p>Calculate resistance using 4, 5 and 6 color bands.</p>
+                    <span class="card-link">Open Calculator →</span>
+                </button>
+
+                <button class="feature-card" data-go="reverse">
+                    <div class="feature-icon cyan">⇄</div>
+                    <h3>Reverse Calculator</h3>
+                    <p>Find resistor color bands from a resistance value.</p>
+                    <span class="card-link">Find Color Code →</span>
+                </button>
+
+                <button class="feature-card" data-go="chart">
+                    <div class="feature-icon orange">▤</div>
+                    <h3>Color Reference</h3>
+                    <p>Explore resistor colors, digits and multipliers.</p>
+                    <span class="card-link">View Reference →</span>
+                </button>
+            </div>
+
+            <div class="info-strip">
+                <div><span class="info-number">4 / 5 / 6</span><span class="info-caption">Band Support</span></div>
+                <div><span class="info-number">12</span><span class="info-caption">Color Options</span></div>
+                <div><span class="info-number">LIVE</span><span class="info-caption">Calculation Engine</span></div>
+            </div>
+        </section>
+
+        <!-- CALCULATOR -->
+        <section class="page" id="calculator">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">RESISTANCE ANALYSIS</span>
+                    <h2>Resistor Color Calculator</h2>
+                    <p>Select the resistor bands to calculate its resistance.</p>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+
+                <div class="panel configuration-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Configuration</h3>
+                            <p>Choose resistor band colours</p>
+                        </div>
+                        <span class="panel-icon">⚙</span>
+                    </div>
+
+                    <label class="field-label">NUMBER OF BANDS</label>
+
+                    <div class="band-options">
+                        <button class="band-option active" data-bands="4">4 Bands</button>
+                        <button class="band-option" data-bands="5">5 Bands</button>
+                        <button class="band-option" data-bands="6">6 Bands</button>
+                    </div>
+
+                    <div class="divider"></div>
+                    <div id="bandSelectors"></div>
+                    <button class="secondary-btn full-btn" id="resetBtn">↻ Reset Colours</button>
+                </div>
+
+                <div class="panel preview-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Resistor Preview</h3>
+                            <p>Live visual representation</p>
+                        </div>
+                        <span class="live-badge">LIVE PREVIEW</span>
+                    </div>
+
+                    <div class="resistor-stage">
+                        <div class="resistor-wire"></div>
+                        <div class="resistor">
+                            <div class="resistor-body">
+                                <div class="resistor-band" id="visualBand0"></div>
+                                <div class="resistor-band" id="visualBand1"></div>
+                                <div class="resistor-band" id="visualBand2"></div>
+                                <div class="resistor-band" id="visualBand3"></div>
+                                <div class="resistor-band" id="visualBand4"></div>
+                                <div class="resistor-band" id="visualBand5"></div>
+                            </div>
+                        </div>
+                        <div class="resistor-wire"></div>
+                    </div>
+
+                    <div class="result-box">
+                        <span class="result-label">CALCULATED RESISTANCE</span>
+                        <div class="result-value" id="result">1 kΩ</div>
+                        <div class="result-tolerance" id="tolerance">±5% Tolerance</div>
+                        <p id="range">Range: 950 Ω – 1.05 kΩ</p>
+                    </div>
+
+                    <!-- CALCULATION BREAKDOWN -->
+                    <div class="calculation-panel">
+                        <div class="calculation-heading">
+                            <div>
+                                <span class="eyebrow">UNDERSTAND THE RESULT</span>
+                                <h3>Calculation Breakdown</h3>
+                                <p>See how the resistance value is calculated.</p>
+                            </div>
+                            <span class="live-badge">LIVE ANALYSIS</span>
+                        </div>
+                        <div id="calculationContent" class="calculation-content"></div>
+                    </div>
+
+                    <button class="secondary-btn full-btn" id="copyBtn">▣ Copy Result</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- REVERSE CALCULATOR -->
+        <section class="page" id="reverse">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">REVERSE ANALYSIS</span>
+                    <h2>Reverse Color Calculator</h2>
+                    <p>Enter a resistance value to find its resistor color code.</p>
+                </div>
+            </div>
+
+            <div class="panel reverse-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Resistance Input</h3>
+                        <p>Enter the required resistance value</p>
+                    </div>
+                    <span class="panel-icon">⇄</span>
+                </div>
+
+                <div class="reverse-form">
+                    <div class="form-group">
+                        <label for="reverseValue">RESISTANCE VALUE</label>
+                        <input type="number" id="reverseValue" min="0.01" step="any" value="1000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reverseUnit">UNIT</label>
+                        <select id="reverseUnit">
+                            <option value="1">Ω (Ohm)</option>
+                            <option value="1000">kΩ (Kilo Ohm)</option>
+                            <option value="1000000">MΩ (Mega Ohm)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reverseBands">BAND TYPE</label>
+                        <select id="reverseBands">
+                            <option value="4">4 Bands</option>
+                            <option value="5">5 Bands</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="reverseBtn">Calculate Color Code →</button>
+                <div id="reverseResult" class="reverse-result">
+                    <p class="muted">Your resistor color code will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COLOR REFERENCE -->
+        <section class="page" id="chart">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ELECTRONICS REFERENCE</span>
+                    <h2>Resistor Color Chart</h2>
+                    <p>Standard resistor color code reference table.</p>
+                </div>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Color Code Reference</h3>
+                        <p>Digit, multiplier and tolerance values</p>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Color</th>
+                                <th>Digit</th>
+                                <th>Multiplier</th>
+                                <th>Tolerance</th>
+                                <th>Temp. Coefficient</th>
+                            </tr>
+                        </thead>
+                        <tbody id="colorTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="page" id="about">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PROJECT INFORMATION</span>
+                    <h2>About Resistor Studio</h2>
+                    <p>A digital tool for understanding resistor colour coding.</p>
+                </div>
+            </div>
+
+            <div class="panel about-panel">
+                <div class="about-logo">Ω</div>
+                <h2>Resistor Studio</h2>
+
+                <p class="about-description">
+                    Resistor Studio is an interactive electronics project that helps users
+                    calculate resistor values using colour bands. It also provides reverse
+                    colour code calculation and a standard colour reference chart.
+                </p>
+
+                <div class="about-features">
+                    <div><span>01</span> 4, 5 and 6 band resistor calculation</div>
+                    <div><span>02</span> Reverse resistance calculator</div>
+                    <div><span>03</span> Live resistor visualisation</div>
+                    <div><span>04</span> Step-by-step calculation explanation</div>
+                    <div><span>05</span> Resistor colour reference chart</div>
+                </div>
+
+                <div class="technology-tags">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="developer-credit">Built by <strong>Shadab Rahman</strong></div>
+            </div>
+        </section>
+
+        <footer>
+            <span>RESISTOR STUDIO</span>
+            <span>Designed for Electronics Learning</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
